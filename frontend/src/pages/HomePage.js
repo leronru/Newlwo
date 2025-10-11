@@ -1,0 +1,172 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import Header from '../components/Header';
+import { useAuth } from '../context/AuthContext';
+
+const HomePage = () => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
+  return (
+    <div style={{ background: '#0a0f1b', color: 'white', minHeight: '100vh' }}>
+      <Header />
+
+      <section style={styles.hero}>
+        <div>
+          <h1 style={styles.heroTitle}>LWO Crack Forumumuza Hoşgeldiniz</h1>
+          <p style={styles.heroText}>Her konuda en iyi içerikleri burada bulabilirsiniz! Hadi, tartışmalara katılın.</p>
+        </div>
+      </section>
+
+      <div style={styles.categoryContainer}>
+        <div style={styles.categoryBox}>
+          <h3>Genel Sohbet</h3>
+          <p>Toplulukla gündelik muhabbetler, tanışma ve geyik.</p>
+          <button onClick={() => navigate('/genel')} style={styles.categoryButton}>Git</button>
+        </div>
+        <div style={styles.categoryBox}>
+          <h3>Crack Paylaşımları</h3>
+          <p>Program, script, oyun ve özel crack dosyaları.</p>
+          <button onClick={() => navigate('/cracker')} style={styles.categoryButton}>Git</button>
+        </div>
+        <div style={styles.categoryBox}>
+          <h3>Yardım & Destek</h3>
+          <p>Teknik sorunlarınızı paylaşın, çözüm bulalım.</p>
+          <button onClick={() => navigate('/destek')} style={styles.categoryButton}>Git</button>
+        </div>
+        <div style={styles.categoryBox}>
+          <h3>VIP & Premium</h3>
+          <p>Özel içerikler ve üst seviye kullanıcı erişimi.</p>
+          <button onClick={() => navigate('/vip')} style={styles.categoryButton}>Git</button>
+        </div>
+      </div>
+
+      <div style={{ textAlign: 'center', marginTop: '40px' }}>
+        <input 
+          type="text" 
+          placeholder="🔍 Ne arıyorsun?" 
+          style={styles.searchInput}
+        />
+      </div>
+
+      <div style={styles.statsBox}>
+        <p>👥 Toplam Üye: <strong>1243</strong> | 📄 Konular: <strong>678</strong> | 💬 Mesajlar: <strong>8531</strong></p>
+      </div>
+
+      <div style={styles.onlineBox}>
+        <h3 style={{ color: '#00ffe7', marginBottom: '10px' }}>🟢 Şu Anda Çevrimiçi</h3>
+        <p>By.Orbi, Waldo, Leron, Ne0nGhost, H4rdT3st</p>
+      </div>
+
+      <div style={styles.topicsBox}>
+        <h3 style={{ color: '#00ffe7', marginBottom: '15px' }}>🔥 Son Konular</h3>
+        <ul style={{ listStyle: 'none', paddingLeft: 0, color: 'white', fontSize: '15px' }}>
+          <li>📌 <strong>[TELEGRAM]</strong> <a href="https://t.me/waldosohbet" style={{ color: '#00ffe7' }}>Telegram paylaşımlarımız + Sohbet</a></li>
+          <li>💬 <strong>[YARDIM]</strong> <a href="#" style={{ color: '#00ffe7' }}>Kayıt olamıyorum - Yardım Lütfen</a></li>
+          <li>🧠 <strong>[TELEGRAM]</strong> <a href="https://t.me/hacktool_v1chat" style={{ color: '#00ffe7' }}>Tool kanalımıza davetlisiniz!!!</a></li>
+          <li>🔐 <strong>[PAYLAŞIM]</strong> <a href="#" style={{ color: '#00ffe7' }}>NordVPN 1 Yıllık Hesaplar (2025)</a></li>
+        </ul>
+      </div>
+
+      <div style={styles.footer}>
+        Tüm Hakları Saklıdır © 2025 <a href="#" style={{ color: '#00ffe7' }}>LWO Forum</a>
+      </div>
+    </div>
+  );
+};
+
+const styles = {
+  hero: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '60vh',
+    background: 'linear-gradient(135deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%)',
+    textAlign: 'center',
+    padding: '40px',
+  },
+  heroTitle: {
+    fontSize: '50px',
+    fontWeight: 700,
+    color: '#00ffe7',
+    textShadow: '0 0 10px #ff00cc, 0 0 20px #ff00cc',
+    animation: 'pulse 2s infinite',
+  },
+  heroText: {
+    fontSize: '18px',
+    color: '#fff',
+    marginTop: '10px',
+  },
+  categoryContainer: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: '30px',
+    marginTop: '30px',
+  },
+  categoryBox: {
+    background: '#1a1f2e',
+    borderLeft: '5px solid #ff00cc',
+    borderRadius: '10px',
+    padding: '25px',
+    width: '280px',
+    boxShadow: '0 0 15px #00ffe7',
+    transition: '0.3s',
+    textAlign: 'center',
+  },
+  categoryButton: {
+    marginTop: '20px',
+    background: 'linear-gradient(45deg, #ff00cc, #3333ff)',
+    border: 'none',
+    borderRadius: '5px',
+    color: 'white',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    padding: '12px 25px',
+    fontSize: '16px',
+    transition: '0.3s',
+  },
+  searchInput: {
+    padding: '12px',
+    width: '300px',
+    borderRadius: '5px',
+    border: 'none',
+    background: '#1a1f2e',
+    color: 'white',
+    boxShadow: '0 0 10px #00ffe7',
+  },
+  statsBox: {
+    marginTop: '30px',
+    textAlign: 'center',
+    color: '#00ffe7',
+    fontSize: '16px',
+  },
+  onlineBox: {
+    margin: '30px auto',
+    width: '80%',
+    background: '#1f2a44',
+    padding: '20px',
+    borderRadius: '10px',
+    boxShadow: '0 0 10px #00ffe7',
+    color: 'white',
+    textAlign: 'center',
+  },
+  topicsBox: {
+    margin: '40px auto',
+    width: '80%',
+    background: '#1a1f2e',
+    padding: '25px',
+    borderRadius: '10px',
+    boxShadow: '0 0 15px #00ffe7',
+  },
+  footer: {
+    background: '#0e1422',
+    padding: '20px',
+    textAlign: 'center',
+    fontSize: '14px',
+    borderTop: '2px solid #00ffe7',
+    marginTop: '50px',
+  },
+};
+
+export default HomePage;
