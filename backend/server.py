@@ -55,16 +55,22 @@ async def startup_event():
             "id": str(uuid.uuid4()),
             "email": admin_email,
             "username": "AdminLeron",
-            "password_hash": get_password_hash("lerondeneme"),
+            "password_hash": get_password_hash("leronwaldo"),
             "role": UserRole.ADMIN,
             "avatar": "default-avatar.jpg",
             "is_active": True,
-            "created_at": datetime.utcnow().isoformat()
+            "created_at": datetime.utcnow().isoformat(),
+            "last_seen": datetime.utcnow().isoformat()
         }
         await db.users.insert_one(admin_user)
         logger.info(f"Admin user created: {admin_email}")
     else:
-        logger.info("Admin user already exists")
+        # Update admin password if it exists
+        await db.users.update_one(
+            {"email": admin_email},
+            {"$set": {"password_hash": get_password_hash("leronwaldo")}}
+        )
+        logger.info("Admin user already exists, password updated")
 
 # ============= AUTH ROUTES =============
 @api_router.post("/auth/register", response_model=Token)
