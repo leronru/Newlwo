@@ -441,6 +441,44 @@ async def stripe_webhook(request: FastAPIRequest):
         logger.error(f"Webhook error: {str(e)}")
         raise HTTPException(status_code=400, detail=str(e))
 
+# ============= STATS & ONLINE USERS ROUTES =============
+@api_router.get("/stats/home")
+async def get_home_stats():
+    """Get home page statistics"""
+    users_count = await db.users.count_documents({})
+    posts_count = await db.posts.count_documents({})
+    messages_count = await db.messages.count_documents({})
+    
+    # Get online users (users active in last 5 minutes)
+    five_minutes_ago = datetime.utcnow() - timedelta(minutes=5)
+    online_users = await db.users.find(
+        {"last_seen": {"$gte": five_minutes_ago.isoformat()}},
+        {"_id": 0, "username": 1}
+    ).to_list(100)
+    
+    # Get latest posts
+    latest_posts = await db.posts.find(
+        {},
+        {"_id": 0, "id": 1, "title": 1, "category": 1, "username": 1, "created_at": 1}
+    ).sort("created_at", -1).limit(10).to_list(10)
+    
+    return {
+        "total_users": users_count,
+        "total_posts": posts_count,
+        "total_messages": messages_count,
+        "online_users": [u["username"] for u in online_users],
+        "latest_posts": latest_posts
+    }
+
+@api_router.post("/users/update-activity")
+async def update_user_activity(current_user: dict = Depends(get_current_user)):
+    """Update user's last seen timestamp"""
+    await db.users.update_one(
+        {"id": current_user["sub"]},
+        {"$set": {"last_seen": datetime.utcnow().isoformat()}}
+    )
+    return {"status": "updated"}
+
 # ============= BASIC ROUTES =============
 @api_router.get("/")
 async def root():
