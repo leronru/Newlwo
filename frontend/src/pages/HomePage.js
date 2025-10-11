@@ -48,6 +48,28 @@ const HomePage = () => {
     }
   };
 
+  const getCategoryIcon = (category) => {
+    const icons = {
+      general: '💬',
+      crack: '🔐',
+      support: '🛠️',
+      vip: '⭐',
+      market: '🛒'
+    };
+    return icons[category] || '📌';
+  };
+
+  const getCategoryName = (category) => {
+    const names = {
+      general: 'GENEL',
+      crack: 'CRACK',
+      support: 'DESTEK',
+      vip: 'VIP',
+      market: 'MARKET'
+    };
+    return names[category] || category.toUpperCase();
+  };
+
   return (
     <div style={{ background: '#0a0f1b', color: 'white', minHeight: '100vh' }}>
       <Header />
