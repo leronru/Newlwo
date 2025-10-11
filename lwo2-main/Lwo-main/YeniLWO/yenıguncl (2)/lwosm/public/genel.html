@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genel Sohbet - LWO Forum</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #0a0f1b;
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(90deg, #0a0f1b, #1f2a44);
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      flex-wrap: wrap;
+    }
+    header .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff00cc;
+    }
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+    .nav-buttons button {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      color: white;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .nav-buttons button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      box-shadow: 0 0 15px #ff00cc;
+    }
+    .content {
+      padding: 30px 15px;
+      text-align: center;
+    }
+    .content h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .content p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .popup-content {
+      background: #1a1f2e;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 10px;
+      text-align: left;
+      box-shadow: 0 0 15px #ff00cc;
+      position: relative;
+    }
+    .popup h2 {
+      font-size: 24px;
+      color: #00ffe7;
+      margin-bottom: 10px;
+    }
+    .popup ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .popup ul li {
+      font-size: 18px;
+      color: white;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .popup .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff00cc;
+      border: none;
+      color: white;
+      font-size: 18px;
+      border-radius: 50%;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .popup .close-btn:hover {
+      background: #ff0033;
+    }
+    .chat-container {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-box {
+      width: 95%;
+      max-width: 500px;
+      height: 400px;
+      background: #1a1f2e;
+      border-radius: 10px;
+      padding: 10px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      box-shadow: 0 0 10px #00ffe7;
+    }
+    .chat-box .message {
+      margin-bottom: 15px;
+      color: white;
+    }
+    .chat-box .message span {
+      font-weight: bold;
+    }
+    .chat-box .message-time {
+      font-size: 12px;
+      color: #777;
+    }
+    .message-input {
+      width: 95%;
+      max-width: 500px;
+      padding: 10px;
+      border-radius: 5px;
+      background-color: #1a1f2e;
+      border: none;
+      color: white;
+      box-shadow: 0 0 10px #00ffe7;
+    }
+    .message-input:focus {
+      outline: none;
+      box-shadow: 0 0 15px #ff00cc;
+    }
+    .send-button {
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      padding: 10px 20px;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .send-button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      box-shadow: 0 0 15px #ff00cc;
+    }
+    .user-info {
+      color: #00ffe7;
+      font-weight: bold;
+    }
+    @media (max-width: 768px) {
+      .nav-buttons {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+        width: 100%;
+      }
+      .nav-buttons button {
+        width: 100%;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .chat-box {
+        height: 300px;
+      }
+      .message-input {
+        padding: 8px;
+        font-size: 14px;
+      }
+      .send-button {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">LWO Forum</div>
+    <div class="nav-buttons">
+      <button onclick="window.location.href='index.html'">Ana Sayfa</button>
+      <button onclick="window.location.href='market.html'">Pazar Alanı</button>
+      <button onclick="window.location.href='vip.html'">Rozetler & VIP</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <h1>Hoş Geldiniz!</h1>
+    <p>LWO Forum'a hoş geldiniz! Burada arkadaşlarınızla sohbet edebilir, eğlenceli zaman geçirebilirsiniz. Sohbet odalarına katılın ve kurallara uymayı unutmayın.</p>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <button class="close-btn" onclick="closePopup()">×</button>
+      <h2>Forum Kuralları:</h2>
+      <ul>
+        <li>Saygılı olun, her kullanıcıya saygı gösterin.</li>
+        <li>Küfürlü ve saldırgan dil kullanımı yasaktır.</li>
+        <li>Başka kullanıcıların özel bilgilerini ifşa etmeyin.</li>
+        <li>Sahte hesap kullanmak yasaktır.</li>
+        <li>Sohbet odasında spamlama veya reklam yapmayın.</li>
+        <li>Lütfen tartışmalarınızı düzgün bir şekilde sürdürün.</li>
+        <li>Kural ihlali durumunda kullanıcılar cezalandırılabilir.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox">
+      <div class="message">
+        <span class="user-info">By.Orbi:</span> Merhaba, nasıl yardımcı olabilirim? <span class="message-time">- 12:45</span>
+      </div>
+      <div class="message">
+        <span class="user-info">rootxdev:</span> Merhaba, bugün nasılsınız? <span class="message-time">- 12:46</span>
+      </div>
+    </div>
+
+    <input type="text" id="messageInput" class="message-input" placeholder="Mesajınızı yazın..." />
+    <button class="send-button" onclick="sendMessage()">Gönder</button>
+  </div>
+
+  <script>
+    window.onload = function() {
+      document.getElementById('popup').style.display = 'flex';
+
+      // Basit otomatik mesaj simülasyonu
+      setTimeout(() => {
+        addSimulatedMessage("ChatBot", "Hoş geldin! Yardım gerekirse buradayım.");
+      }, 5000);
+    };
+
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+
+    function sendMessage() {
+      const messageInput = document.getElementById('messageInput');
+      const messageText = messageInput.value;
+      if (messageText.trim() !== '') {
+        const chatBox = document.getElementById('chatBox');
+        const currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+        
+        const newMessage = document.createElement('div');
+        newMessage.classList.add('message');
+        newMessage.innerHTML = `<span class="user-info">Kullanıcı:</span> ${messageText} <span class="message-time">- ${currentTime}</span>`;
+        
+        chatBox.appendChild(newMessage);
+        messageInput.value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    function addSimulatedMessage(user, text) {
+      const chatBox = document.getElementById('chatBox');
+      const currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+      const newMessage = document.createElement('div');
+      newMessage.classList.add('message');
+      newMessage.innerHTML = `<span class="user-info">${user}:</span> ${text} <span class="message-time">- ${currentTime}</span>`;
+      chatBox.appendChild(newMessage);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

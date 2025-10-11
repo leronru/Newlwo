@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çıkış Yapıldı - LWO Crack Forum</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #0a0f1b;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+    .message-box {
+      background: #1f2a44;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00ffe7;
+      color: white;
+      width: 80%;
+      max-width: 500px;
+    }
+    .message-box h1 {
+      font-size: 28px;
+      color: #00ffe7;
+    }
+    .message-box p {
+      font-size: 18px;
+      margin-top: 10px;
+      color: white;
+    }
+    .btn {
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      padding: 12px 25px;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ff00cc;
+    }
+    .footer {
+      background: #0e1422;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+    .footer a {
+      color: #00ffe7;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #ff00cc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="message-box">
+    <h1>Başarıyla Çıkış Yaptınız!</h1>
+    <p>Forumdan çıkış işleminiz başarıyla tamamlandı. Yeniden giriş yapmak için aşağıdaki butona tıklayın.</p>
+    <button class="btn" onclick="window.location.href='login.html'">Giriş Yap</button>
+  </div>
+
+  <div class="footer">
+    Tüm Hakları Saklıdır © 2025 <a href="#">LWO Forum</a>
+  </div>
+
+  <script>
+    setTimeout(function() {
+      window.location.href = 'login.html'; // 5 saniye sonra otomatik giriş sayfasına yönlendirme
+    }, 5000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premium Hesaplar - LWO Pazar Alanı</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #0a0f1b;
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(90deg, #0a0f1b, #1f2a44);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 0 10px #0f1422;
+    }
+    header button {
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    header button:hover {
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      box-shadow: 0 0 12px #ff00cc;
+      transform: scale(1.05);
+    }
+    .market-hero {
+      text-align: center;
+      padding: 60px 20px 20px;
+      background: linear-gradient(135deg, #080c1a, #1a1f2e);
+      box-shadow: inset 0 0 80px #00ffe7;
+    }
+    .market-hero h1 {
+      color: #00ffe7;
+      font-size: 38px;
+      text-shadow: 0 0 15px #ff00cc;
+      margin-bottom: 10px;
+    }
+    .market-hero p {
+      font-size: 18px;
+      color: #ccc;
+    }
+    .market-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+    }
+    .market-box {
+      background: #1a1f2e;
+      border-left: 5px solid #ff00cc;
+      border-radius: 12px;
+      padding: 25px 20px;
+      width: 300px;
+      box-shadow: 0 0 15px #00ffe7;
+      transition: 0.3s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .market-box:hover {
+      background: #222b40;
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #ff00cc;
+    }
+    .market-box img {
+      width: 85px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 5px #00ffe7);
+    }
+    .market-box strong {
+      font-size: 21px;
+      color: #00ffe7;
+      margin-bottom: 12px;
+      text-shadow: 0 0 5px #ff00cc;
+    }
+    .market-box p {
+      font-size: 15px;
+      color: #ddd;
+      margin-bottom: 22px;
+      min-height: 55px;
+    }
+    .market-box button {
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 140px;
+    }
+    .market-box button:hover {
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      box-shadow: 0 0 20px #ff00cc;
+      transform: scale(1.1);
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin: 60px 0 100px;
+    }
+    .pagination button {
+      background: linear-gradient(135deg, #ff007f, #6a00ff);
+      border: none;
+      color: white;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 14px 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 18px #ff007fcc;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.3s ease;
+      width: 160px;
+      justify-content: center;
+    }
+    .pagination button:hover {
+      background: linear-gradient(135deg, #ff3fa8, #9a3fff);
+      box-shadow: 0 0 28px #ff3fa8cc;
+      transform: scale(1.12);
+    }
+    .pagination svg {
+      width: 26px;
+      height: 26px;
+      fill: white;
+    }
+
+@media (max-width: 720px) {
+      .market-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button onclick="location.href='index.html'">Ana Sayfa</button>
+    <button onclick="location.href='login.html'">Giriş Yap</button>
+    <button onclick="location.href='signup.html'">Hesap Oluştur</button>
+    <button onclick="location.href='vip.html'">Rozetler & VIP</button>
+  </header>
+
+  <section class="market-hero">
+    <h1>🔐 Premium Hesaplar</h1>
+    <p>Spotify, Netflix, NordVPN gibi popüler hesaplar uygun fiyatlarla.</p>
+  </section>
+
+  <main class="market-container">
+
+    <article class="market-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" />
+      <strong>Netflix</strong>
+      <p>Sınırsız film ve dizi keyfi, çeşitli paket seçenekleri.</p>
+      <button onclick="window.open('https://t.me/mytelf?text=Merhaba%2C%20Netflix%20premium%20hesap%20satın%20almak%20istiyorum.', '_blank')">Satın Al</button>
+    </article>
+
+    <article class="market-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify" />
+      <strong>Spotify</strong>
+      <p>Reklamsız müzik dinleme ve çevrimdışı kullanım.</p>
+      <button onclick="window.open('https://t.me/mytelf?text=Merhaba%2C%20Spotify%20premium%20hesap%20satın%20almak%20istiyorum.', '_blank')">Satın Al</button>
+    </article>
+
+    <article class="market-box">
+      <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/nordvpn.svg" alt="NordVPN" />
+      <strong>NordVPN</strong>
+      <p>Güvenli ve hızlı VPN bağlantısı, çoklu cihaz desteği.</p>
+      <button onclick="window.open('https://t.me/mytelf?text=Merhaba%2C%20NordVPN%20premium%20hesap%20satın%20almak%20istiyorum.', '_blank')">Satın Al</button>
+    </article>
+
+    <article class="market-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube Premium" />
+      <strong>YouTube Premium</strong>
+      <p>Reklamsız video izleme ve çevrimdışı içerik.</p>
+      <button onclick="window.open('https://t.me/mytelf?text=Merhaba%2C%20YouTube%20Premium%20satın%20almak%20istiyorum.', '_blank')">Satın Al</button>
+    </article>
+
+    <article class="market-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney Plus" />
+      <strong>Disney+</strong>
+      <p>Sevilen film ve diziler, özel içerikler.</p>
+      <button onclick="window.open('https://t.me/mytelf?text=Merhaba%2C%20Disney%2B%20premium%20hesap%20satın%20almak%20istiyorum.', '_blank')">Satın Al</button>
+    </article>
+
+    <article class="market-box">
+<img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/adobecreativecloud.svg" alt="Adobe Creative Cloud" />
+<strong>Adobe CC</strong>
+<p>Photoshop, Premiere Pro ve daha fazlası.</p>
+<button onclick="window.open('https://t.me/mytelf?text=Merhaba%2C%20Adobe%20Creative%20Cloud%20premium%20hesap%20satın%20almak%20istiyorum.', '_blank')">Satın Al</button>
+</article>
+</main> <nav class="pagination"> <button onclick="location.href='premium2.html'"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/> </svg> Önceki </button>
+<button onclick="location.href='premium2.html'">
+  Sonraki
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+  </svg>
+</button>
+</nav> </body> </html>

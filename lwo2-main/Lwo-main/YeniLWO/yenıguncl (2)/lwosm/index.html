@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LWO Crack Forumumuz</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #0a0f1b;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Header ve Menü */
+    header {
+      background: linear-gradient(90deg, #0a0f1b, #1f2a44);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center; /* Ortala */
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-buttons button {
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      color: white;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-buttons button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      box-shadow: 0 0 15px #ff00cc;
+    }
+
+    /* Mobil için hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      position: absolute;
+      left: 20px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+    }
+
+    /* Hero alanı */
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 60vh;
+      background: linear-gradient(135deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      font-weight: 700;
+      color: #00ffe7;
+      text-shadow: 0 0 10px #ff00cc, 0 0 20px #ff00cc;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { text-shadow: 0 0 10px #ff00cc; }
+      50% { text-shadow: 0 0 20px #00ffe7; }
+      100% { text-shadow: 0 0 10px #ff00cc; }
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    /* Kategoriler */
+    .category-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .category-box {
+      background: #1a1f2e;
+      border-left: 5px solid #ff00cc;
+      border-radius: 10px;
+      padding: 25px;
+      width: 280px;
+      box-shadow: 0 0 15px #00ffe7;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .category-box:hover {
+      transform: scale(1.05);
+      background: #222b40;
+    }
+
+    .category-box button {
+      margin-top: 20px;
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 12px 25px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .category-box button:hover {
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ff00cc;
+    }
+
+    /* Profil Dropdown */
+    .top-right-boxes {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-box span {
+  font-weight: bold; /* Yazıyı kalın yapıyoruz */
+}
+
+.profile-box {
+  background: #1f2a44;
+  padding: 10px 20px; /* Dikeyde hafif boşluk, yatayda genişliği kısaltmak için */
+  border-radius: 25px; /* Köşeleri yuvarlamak için */
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 255, 231, 0.4); /* Daha yumuşak gölge */
+  cursor: pointer;
+  position: relative;
+  width: 160px; /* Yatay uzunluğu kısaltmak için */
+  text-align: center; /* Yazıyı ortalamak için */
+  font-size: 16px; /* Yazı boyutunu biraz küçültüyoruz */
+  transition: all 0.3s ease; /* Hover efektine geçiş ekliyoruz */
+}
+
+
+
+   .profile-dropdown {
+  display: none;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #0e1422;
+  border: 1px solid #00ffe7;
+  border-radius: 5px;
+  padding: 10px;
+  z-index: 1000;
+}
+
+   .profile-dropdown a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+}
+.profile-dropdown a:hover {
+  color: #ff00cc; /* Hover'da renk değişimi */
+}
+
+    .profile-box:hover .profile-dropdown {
+  display: block;
+}
+
+    .footer {
+      background: #0e1422;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      border-top: 2px solid #00ffe7;
+      margin-top: 50px;
+    }
+
+    .footer a {
+      color: #00ffe7;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #ff00cc;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .nav-buttons {
+        flex-direction: column;
+        display: none;
+      }
+      .nav-buttons.active {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div><div></div><div></div>
+    </div>
+    <div class="nav-buttons" id="navButtons">
+      <button onclick="window.location.href='login.html'">Giriş Yap</button>
+      <button onclick="window.location.href='signup.html'">Hesap Oluştur</button>
+      <button onclick="window.location.href='market.html'">Pazar Alanı</button>
+      <button onclick="window.location.href='vip.html'">Rozetler & VIP</button>
+        
+      
+    </div>
+  </header>
+
+  <div class="top-right-boxes">
+    <div class="notification">🔔 Bildirim: 3 Yeni Mesaj</div>
+   <div class="profile-box" onclick="toggleProfileMenu()">
+  <span id="username">👤 MENU ▾</span>
+  <div class="profile-dropdown" id="profileDropdown">
+    <a href="profile.html">👤 Profilim</a>
+    <a href="ayarlar.html">⚙️ Ayarlar</a>
+    <a href="logout.html">🚪 Çıkış Yap</a>
+  </div>
+</div>
+
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>LWO Crack Forumumuza Hoşgeldiniz</h1>
+      <p>Her konuda en iyi içerikleri burada bulabilirsiniz! Hadi, tartışmalara katılın.</p>
+    </div>
+  </section>
+
+  <div class="category-container">
+    <div class="category-box">
+      <h3>Genel Sohbet</h3>
+      <p>Toplulukla gündelik muhabbetler, tanışma ve geyik.</p>
+      <button onclick="window.location.href='genel.html'">Git</button>
+    </div>
+    <div class="category-box">
+      <h3>Crack Paylaşımları</h3>
+      <p>Program, script, oyun ve özel crack dosyaları.</p>
+      <button onclick="window.location.href='cracker.html'">Git</button>
+    </div>
+    <div class="category-box">
+      <h3>Yardım & Destek</h3>
+      <p>Teknik sorunlarınızı paylaşın, çözüm bulalım.</p>
+      <button onclick="window.location.href='destek.html'">Git</button>
+    </div>
+    <div class="category-box">
+      <h3>VIP & Premium</h3>
+      <p>Özel içerikler ve üst seviye kullanıcı erişimi.</p>
+      <button onclick="window.location.href='vip.html'">Git</button>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <input type="text" placeholder="🔍 Ne arıyorsun?" style="padding:12px; width:300px; border-radius:5px; border:none; background:#1a1f2e; color:white; box-shadow:0 0 10px #00ffe7;">
+  </div>
+
+  <div style="margin-top:30px; text-align:center; color:#00ffe7; font-size:16px;">
+    <p>👥 Toplam Üye: <strong>1243</strong> | 📄 Konular: <strong>678</strong> | 💬 Mesajlar: <strong>8531</strong></p>
+  </div>
+
+  <div style="margin: 30px auto; width: 80%; background: #1f2a44; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #00ffe7; color:white; text-align:center;">
+    <h3 style="color:#00ffe7; margin-bottom: 10px;">🟢 Şu Anda Çevrimiçi</h3>
+    <p>By.Orbi, Waldo, Leron, Ne0nGhost, H4rdT3st</p>
+  </div>
+
+  <div style="margin: 40px auto; width: 80%; background: #1a1f2e; padding: 25px; border-radius: 10px; box-shadow: 0 0 15px #00ffe7;">
+    <h3 style="color:#00ffe7; margin-bottom:15px;">🔥 Son Konular</h3>
+    <ul style="list-style: none; padding-left: 0; color:white; font-size:15px;">
+      <li>📌 <strong>[TELEGRAM]</strong> <a href="https://t.me/waldosohbet" style="color:#00ffe7;">Telegram paylaşımlarımız + Sohbet</a></li>
+      <li>💬 <strong>[YARDIM]</strong> <a href="destek.html" style="color:#00ffe7;">Kayıt olamıyorum - Yardım Lütfen</a></li>
+      <li>🧠 <strong>[TELEGRAM]</strong> <a href="https://t.me/hacktool_v1chat" style="color:#00ffe7;">Tool kanalımıza davetlisiniz!!!</a></li>
+      <li>🔐 <strong>[PAYLAŞIM]</strong> <a href="konular/nordvpn.html" style="color:#00ffe7;">NordVPN 1 Yıllık Hesaplar (2025)</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Tüm Hakları Saklıdır © 2025 <a href="#">LWO Forum</a>
+  </div>
+
+  <script>
+  function toggleMenu() {
+    const menu = document.getElementById("navButtons");
+    menu.classList.toggle("active");
+  }
+
+  function toggleProfileMenu() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  window.addEventListener('click', function(e) {
+    const profileBox = document.querySelector('.profile-box');
+    const dropdown = document.getElementById("profileDropdown");
+    if (!profileBox.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+</script>

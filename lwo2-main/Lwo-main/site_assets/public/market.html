@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LWO Pazar Alanı</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #0a0f1b;
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(90deg, #0a0f1b, #1f2a44);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      text-align: center;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .nav-buttons button {
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      color: white;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .nav-buttons button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      box-shadow: 0 0 15px #ff00cc;
+    }
+
+    .market-hero {
+      text-align: center;
+      padding: 60px 20px 20px;
+      background: linear-gradient(135deg, #080c1a, #1a1f2e);
+    }
+    .market-hero h1 {
+      color: #00ffe7;
+      font-size: 36px;
+      text-shadow: 0 0 10px #ff00cc;
+      margin-bottom: 10px;
+    }
+    .market-hero p {
+      font-size: 18px;
+      color: #ccc;
+    }
+
+    .market-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+
+    .market-box {
+      background: #1a1f2e;
+      border-left: 5px solid #ff00cc;
+      border-radius: 10px;
+      padding: 25px;
+      width: 300px;
+      box-shadow: 0 0 15px #00ffe7;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .market-box:hover {
+      transform: scale(1.05);
+      background: #222b40;
+    }
+
+    .market-box h3 {
+      color: #00ffe7;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .market-box p {
+      color: #ddd;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .market-box button {
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .market-box button:hover {
+      background: linear-gradient(45deg, #3333ff, #ff00cc);
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ff00cc;
+    }
+
+    .footer {
+      background: #0e1422;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      border-top: 2px solid #00ffe7;
+    }
+    .footer a {
+      color: #00ffe7;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #ff00cc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-buttons">
+      <button onclick="window.location.href='index.html'">Ana Sayfa</button>
+      <button onclick="window.location.href='login.html'">Giriş Yap</button>
+      <button onclick="window.location.href='signup.html'">Hesap Oluştur</button>
+      <button onclick="window.location.href='vip.html'">Rozetler & VIP</button>
+    </div>
+  </header>
+
+  <section class="market-hero">
+    <h1>🛒 LWO Pazar Alanı</h1>
+    <p>Script, lisans, hesap ve yazılımlarınızı alıp satabileceğiniz güvenli alan.</p>
+  </section>
+
+  <div class="market-container">
+    <div class="market-box">
+      <h3>💻 Script Satışları</h3>
+      <p>Hazır botlar, panel scriptleri ve özel kodlar burada.</p>
+       <a href="script-satışları.html"><button>İncele</button></a>
+    </div>
+    <div class="market-box">
+  <h3>🔐 Premium Hesaplar</h3>
+  <p>Spotify, Netflix, NordVPN gibi hesaplar uygun fiyatlarla.</p>
+  <a href="premium.html">
+    <button>İncele</button>
+  </a>
+</div>
+ <div class="market-box">
+  <h3>📦 Yazılım Lisansları</h3>
+  <p>Windows, Office, antivirüs yazılımları lisanslı şekilde.</p>
+  <a href="lisanslar.html"><button>İncele</button></a>
+</div>
+<div class="market-box" style="cursor:pointer;" onclick="location.href='oyun-steam.html'">
+  <h3>🎮 Oyun & Steam</h3>
+  <p>Steam, Epic, Origin hesapları ve oyun lisansları burada.</p>
+  <button onclick="event.stopPropagation(); location.href='oyun-steam.html'">İncele</button>
+</div>
+    <div class="market-box">
+  <h3>💰 Para İle Takas</h3>
+  <p>Kripto, gift kart ve diğer ödeme yöntemleriyle alışveriş.</p>
+  <a href="para-takas.html"><button>İncele</button></a>
+</div>
+    <div class="market-box">
+  <h3>📊 Güvenli Satıcılar</h3>
+  <p>Sertifikalı satıcılar ve güvenli alışveriş profilleri.</p>
+  <a href="güvenli-satıcılar.html">
+    <button>İncele</button>
+  </a>
+</div>
+
+  <div class="footer">
+    <p>© 2025 LWO Crack Forum | <a href="index.html">Ana Sayfa</a> | <a href="vip.html">Rozetler & VIP</a></p>
+  </div>
+
+</body>
+</html>

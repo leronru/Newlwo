@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LWO Forum - Oyun & Steam Haberleri</title>
+<style>
+  /* Renk Paleti - Daha koyu, daha mat */
+  :root {
+    --lacivert: #1f224f;    /* koyu lacivert */
+    --mor: #584da0;         /* soluk mor */
+    --pembe: #a56bbf;       /* hafif sönük pembe */
+    --acik-gri: #e1e1e5;
+    --koyu-gri: #121329;    /* çok koyu */
+    --beyaz: #dcdce0;       /* göz yormayan beyaz */
+    --gri-text: #a8a8b3;    /* açık gri */
+  }
+
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--koyu-gri);
+    color: var(--gri-text);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    color: var(--pembe);
+    text-align: center;
+    font-weight: 900;
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    text-shadow: 0 0 4px var(--pembe);
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Kartlar */
+  .news-card {
+    background: var(--lacivert);
+    border-radius: 10px;
+    box-shadow: 0 5px 12px rgba(88, 77, 160, 0.3);
+    margin-bottom: 22px;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease;
+  }
+
+  .news-card:hover {
+    box-shadow: 0 8px 20px rgba(165, 107, 191, 0.4);
+  }
+
+  .news-header {
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1.5px solid var(--mor);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .news-title {
+    flex: 1 1 70%;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--beyaz);
+    text-shadow: 0 0 3px var(--pembe);
+  }
+
+  .news-date {
+    color: var(--pembe);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .comment-count {
+    background: var(--pembe);
+    color: var(--lacivert);
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+    box-shadow: 0 0 6px var(--pembe);
+    user-select: none;
+  }
+
+  .news-summary {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    color: var(--gri-text);
+    background: #342e62;
+    font-style: italic;
+  }
+
+  .news-content {
+    padding: 18px 22px;
+    color: var(--beyaz);
+    line-height: 1.5;
+    background: #2a2651;
+    display: none;
+  }
+
+  .news-content.show {
+    display: block;
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  .comments {
+    margin-top: 14px;
+    border-top: 1px solid var(--mor);
+    padding-top: 10px;
+  }
+
+  .comment {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--lacivert);
+  }
+
+  .comment strong {
+    color: var(--pembe);
+  }
+
+  /* Animasyon */
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    body {
+      padding: 30px 10px;
+    }
+    .news-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .news-title {
+      flex: 1 1 100%;
+      font-size: 1.25rem;
+    }
+    .news-date {
+      margin-top: 8px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎮 LWO - Oyun & Steam Günlükleri</h1>
+
+<main>
+
+  <article class="news-card" tabindex="0" aria-expanded="false">
+    <div class="news-header" role="button" aria-controls="news1-content" aria-expanded="false">
+      <h2 class="news-title">Steam’den “Patlayan Tavşan” İndirimi Geldi!</h2>
+      <span class="comment-count">2 Yorum</span>
+      <time class="news-date" datetime="2025-06-02">2 Haziran 2025</time>
+    </div>
+    <p class="news-summary">Steam, bu hafta "Patlayan Tavşan" adlı yeni oyunu %60 indirimle sundu.</p>
+    <section class="news-content" id="news1-content" aria-hidden="true">
+      <p>Oyunun çıkışıyla birlikte Steam’de büyük bir hareketlilik başladı. Patlayan Tavşan, eğlenceli oynanışı ve renkli grafikleriyle oyuncuları mest ediyor. İndirim sadece bu hafta geçerli.</p>
+      <div class="comments">
+        <div class="comment"><strong>Kerem:</strong> Tavşanlar patlarken ben de sevindim!</div>
+        <div class="comment"><strong>Aslı:</strong> Grafikler gerçekten çok hoş.</div>
+      </div>
+    </section>
+  </article>
+
+  <article class="news-card" tabindex="0" aria-expanded="false">
+    <div class="news-header" role="button" aria-controls="news2-content" aria-expanded="false">
+      <h2 class="news-title">Epic Games’in Gizli “Sandviç” Oyunları!</h2>
+      <span class="comment-count">4 Yorum</span>
+      <time class="news-date" datetime="2025-05-28">28 Mayıs 2025</time>
+    </div>
+    <p class="news-summary">Epic Games, sandviç temalı gizli mini oyunları oyunculara sundu.</p>
+    <section class="news-content" id="news2-content" aria-hidden="true">
+      <p>Sandviç oyunu konseptiyle oyunculara mini bulmacalar sunan Epic, gizli seviyelerle kullanıcıları şaşırtmaya devam ediyor. Ücretsiz oynanabilir ve koleksiyon ödülleri var.</p>
+      <div class="comments">
+        <div class="comment"><strong>Yusuf:</strong> Sandviç hiç bu kadar eğlenceli olmamıştı!</div>
+        <div class="comment"><strong>Dilek:</strong> Mini oyunlar harika.</div>
+        <div class="comment"><strong>Burak:</strong> Gizli seviyeleri bulmak zor ama zevkli.</div>
+        <div class="comment"><strong>Ela:</strong> Arkadaşlarımla paylaştım, bayıldılar.</div>
+      </div>
+    </section>
+  </article>
+
+  <article class="news-card" tabindex="0" aria-expanded="false">
+    <div class="news-header" role="button" aria-controls="news3-content" aria-expanded="false">
+      <h2 class="news-title">Steam Deck Türkiye’de “Simitçi” Paketiyle!</h2>
+      <span class="comment-count">3 Yorum</span>
+      <time class="news-date" datetime="2025-05-22">22 Mayıs 2025</time>
+    </div>
+    <p class="news-summary">Valve, Steam Deck için özel “Simitçi” aksesuar paketi çıkardı.</p>
+    <section class="news-content" id="news3-content" aria-hidden="true">
+      <p>Türkiye’de satışa sunulan Steam Deck, artık simitçi temalı aksesuarlarla daha şık. Çanta, kılıf ve özel joystick kaplamaları oyuncuları bekliyor.</p>
+      <div class="comments">
+        <div class="comment"><strong>Şahin:</strong> Simitçi kılıf çok komik ve güzel olmuş.</div>
+        <div
+        <div class="comment"><strong>Şahin:</strong> Simitçi kılıf çok komik ve güzel olmuş.</div>
+        <div class="comment"><strong>Mine:</strong> Türkiye’ye özel aksesuarları görmek harika.</div>
+        <div class="comment"><strong>Kerem:</strong> Almayı düşünüyorum, çok hoş.</div>
+      </div>
+    </section>
+  </article>
+
+  <!-- Yeni Ekstra Kutular Bölümü -->
+  <section style="margin-top: 40px;">
+    <h2 style="color: var(--pembe); text-align:center; margin-bottom: 25px; text-shadow: 0 0 3px var(--pembe); font-weight: 700;">Öne Çıkan Haberler & Özel Bölüm</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px;">
+      
+      <div style="background: var(--lacivert); border-radius: 12px; padding: 18px; box-shadow: 0 4px 10px rgba(88,77,160,0.3);">
+        <h3 style="color: var(--beyaz); margin-bottom: 12px;">Kara Tavşan İndirimi</h3>
+        <p style="color: var(--gri-text); font-size: 0.9rem;">
+          Steam’den yepyeni “Kara Tavşan” oyununda %50 indirim başladı. Bu fırsat kaçmaz!
+        </p>
+      </div>
+
+      <div style="background: var(--lacivert); border-radius: 12px; padding: 18px; box-shadow: 0 4px 10px rgba(88,77,160,0.3);">
+        <h3 style="color: var(--beyaz); margin-bottom: 12px;">Epic’in Gizli Sandviçleri</h3>
+        <p style="color: var(--gri-text); font-size: 0.9rem;">
+          Mini oyunlarda gizli sandviç seviyeleri oyuncuları bekliyor. Eğlence garantili!
+        </p>
+      </div>
+
+      <div style="background: var(--lacivert); border-radius: 12px; padding: 18px; box-shadow: 0 4px 10px rgba(88,77,160,0.3);">
+        <h3 style="color: var(--beyaz); margin-bottom: 12px;">Steam Deck “Simitçi” Paketi</h3>
+        <p style="color: var(--gri-text); font-size: 0.9rem;">
+          Türkiye’ye özel simitçi aksesuar paketiyle Steam Deck artık çok daha şık.
+        </p>
+      </div>
+
+      <!-- Yeni öneri 1 -->
+      <div style="background: var(--lacivert); border-radius: 12px; padding: 18px; box-shadow: 0 4px 10px rgba(88,77,160,0.3);">
+        <h3 style="color: var(--beyaz); margin-bottom: 12px;">Oyunculara Yeni “Çay Molası” Güncellemesi</h3>
+        <p style="color: var(--gri-text); font-size: 0.9rem;">
+          En sevilen oyunlara “Çay Molası” modu geldi. Hem dinlen, hem oyna!
+        </p>
+      </div>
+
+      <!-- Yeni öneri 2 -->
+      <div style="background: var(--lacivert); border-radius: 12px; padding: 18px; box-shadow: 0 4px 10px rgba(88,77,160,0.3);">
+        <h3 style="color: var(--beyaz); margin-bottom: 12px;">Steam’den “Pijamalı Gece” İndirimi</h3>
+        <p style="color: var(--gri-text); font-size: 0.9rem;">
+          Geceleri pijamalarla oynamak isteyenlere özel %40 indirim fırsatı.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Haber başlıklarına tıklayınca içerik aç/kapa
+  document.querySelectorAll('.news-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.parentElement;
+      const content = card.querySelector('.news-content');
+      const expanded = card.getAttribute('aria-expanded') === 'true';
+
+      // Toggle görünürlük
+      if (expanded) {
+        content.classList.remove('show');
+        card.setAttribute('aria-expanded', 'false');
+        header.setAttribute('aria-expanded', 'false');
+        content.setAttribute('aria-hidden', 'true');
+      } else {
+        content.classList.add('show');
+        card.setAttribute('aria-expanded', 'true');
+        header.setAttribute('aria-expanded', 'true');
+        content.setAttribute('aria-hidden', 'false');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

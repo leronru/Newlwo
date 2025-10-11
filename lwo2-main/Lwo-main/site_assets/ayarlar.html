@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayarlar - LWO Crack Forum</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #0a0f1b;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    .settings-container {
+      background: #1f2a44;
+      border-radius: 10px;
+      padding: 30px;
+      width: 80%;
+      max-width: 500px;
+      box-shadow: 0 0 15px #00ffe7;
+      margin-top: 50px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .settings-container h2 {
+      color: #00ffe7;
+      margin-bottom: 20px;
+    }
+
+    .setting-item {
+      margin: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: #222;
+      border-radius: 8px;
+    }
+
+    .setting-item label {
+      font-size: 18px;
+    }
+
+    .setting-item input[type="checkbox"] {
+      width: 40px;
+      height: 20px;
+      border-radius: 50px;
+      background: #333;
+      position: relative;
+      appearance: none;
+      transition: background 0.3s ease;
+    }
+
+    .setting-item input[type="checkbox"]:checked {
+      background: #00ffe7;
+    }
+
+    .setting-item input[type="checkbox"]:before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .setting-item input[type="checkbox"]:checked:before {
+      left: calc(100% - 19px);
+    }
+
+    .back-link {
+      margin-top: 20px;
+      color: #00ffe7;
+    }
+
+    /* Ana Sayfaya Dön Butonu */
+.back-link a {
+  color: black;  /* Yazıyı siyah yapar */
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 20px;
+  background-color: #ff00cc;
+  border-radius: 5px;
+  box-shadow: 0 0 8px rgba(255, 0, 204, 0.6);
+  transition: background-color 0.3s, box-shadow 0.3s ease;
+}
+
+.back-link a:hover {
+  background-color: #ff3385;
+  box-shadow: 0 0 12px rgba(255, 51, 133, 0.8);
+}
+
+    /* Mobil Uyumluluk */
+    @media (max-width: 600px) {
+      .settings-container {
+        width: 90%;
+      }
+    }
+
+    /* Karanlık tema */
+    body.dark-mode {
+      background: #111;
+    }
+
+    body.dark-mode .settings-container {
+      background: #1f2a44;
+    }
+
+    /* Animasyonlar */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .settings-container {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <h2>Ayarlar</h2>
+
+    <!-- Ayar 1: Karanlık Tema -->
+    <div class="setting-item">
+      <label>Karanlık Tema</label>
+      <input type="checkbox" id="darkModeSwitch" onchange="toggleDarkMode()" />
+    </div>
+
+    <!-- Ayar 2: Bildirimler -->
+    <div class="setting-item">
+      <label>Bildirimler</label>
+      <input type="checkbox" id="notificationsSwitch" />
+    </div>
+
+    <!-- Ayar 3: Otomatik Güncellemeler -->
+    <div class="setting-item">
+      <label>Otomatik Güncellemeler</label>
+      <input type="checkbox" id="autoUpdateSwitch" />
+    </div>
+
+    <!-- Ayar 4: Sesli Bildirimler -->
+    <div class="setting-item">
+      <label>Sesli Bildirimler</label>
+      <input type="checkbox" id="soundNotificationsSwitch" />
+    </div>
+
+    <!-- Ayar 5: Yedekleme -->
+    <div class="setting-item">
+      <label>Yedekleme</label>
+      <input type="checkbox" id="backupSwitch" />
+    </div>
+
+    <!-- Ayar 6: Gizlilik -->
+    <div class="setting-item">
+      <label>Gizlilik</label>
+      <input type="checkbox" id="privacySwitch" />
+    </div>
+
+    <!-- Ayar 7: Konum İzleme -->
+    <div class="setting-item">
+      <label>Konum İzleme</label>
+      <input type="checkbox" id="locationTrackingSwitch" />
+    </div>
+
+    <!-- Ayar 8: Hesap Güvenliği -->
+    <div class="setting-item">
+      <label>Hesap Güvenliği</label>
+      <input type="checkbox" id="accountSecuritySwitch" />
+    </div>
+
+    <!-- Ana Sayfaya Dön Butonu -->
+    <div class="back-link">
+      <a href="index.html" class="home-button">Ana Sayfaya Dön</a>
+    </div>
+  </div>
+
+  <script>
+    // Karanlık tema fonksiyonu
+    function toggleDarkMode() {
+      const isDarkMode = document.getElementById('darkModeSwitch').checked;
+      if (isDarkMode) {
+        document.body.classList.add('dark-mode');
+      } else {
+        document.body.classList.remove('dark-mode');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yazılım Lisansları ve Satışları</title>
+<style>
+  :root {
+    --bg-dark: #0e0e0e;
+    --content-box: #1a1a1a;
+    --border-soft: #2c2c2c;
+    --text-bright: #f5f5f5;
+    --text-secondary: #b0b0b0;
+    --btn-main: #00bfff;
+    --btn-hover: #1ec8ff;
+    --link-active: #8e44ad;
+    --neon-pink: #ff2d95;
+    --neon-purple: #8e44ad;
+    --animation-speed: 15s;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-bright);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 920px;
+    width: 100%;
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 50px;
+    font-weight: 800;
+    font-size: 2.8rem;
+    color: var(--neon-purple);
+    text-shadow:
+      0 0 3px var(--neon-purple),
+      0 0 6px var(--neon-pink);
+    /* Daha yavaş, daha hafif animasyon */
+    animation: colorPulse 15s ease-in-out infinite;
+  }
+
+  @keyframes colorPulse {
+    0%, 100% {
+      color: var(--neon-purple);
+      text-shadow:
+        0 0 3px var(--neon-purple),
+        0 0 6px var(--neon-pink);
+    }
+    50% {
+      color: var(--btn-main);
+      text-shadow:
+        0 0 5px var(--btn-main),
+        0 0 12px var(--btn-hover);
+    }
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    justify-items: center;
+  }
+
+  .card {
+    background-color: var(--content-box);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 26px 22px;
+    width: 280px;
+    box-shadow:
+      0 6px 12px rgba(142, 68, 173, 0.3),
+      inset 0 0 8px rgba(255, 45, 149, 0.15);
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+    cursor: default;
+    color: var(--text-bright);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 12px 30px rgba(255, 45, 149, 0.45),
+      inset 0 0 20px rgba(142, 68, 173, 0.3);
+  }
+
+  .card-icon {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 3px var(--neon-pink));
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--neon-purple);
+    text-shadow:
+      0 0 3px var(--neon-purple),
+      0 0 6px var(--neon-pink);
+  }
+
+  .card-desc {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+  }
+
+  .card-price {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--btn-main);
+    text-shadow: 0 0 5px var(--btn-main);
+  }
+
+  .contact-links {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    gap: 36px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 14px;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    color: #fff;
+    box-shadow:
+      0 5px 14px rgba(0,0,0,0.7);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .contact-link-whatsapp {
+    background: linear-gradient(135deg, #25D366 0%, #00c851 100%);
+    box-shadow:
+      0 0 12px #25D366,
+      0 0 20px #00c851;
+  }
+
+  .contact-link-whatsapp:hover {
+    background: linear-gradient(135deg, #20b957 0%, #009c44 100%);
+    box-shadow:
+      0 0 20px #20b957,
+      0 0 28px #009c44;
+  }
+
+  .contact-link-telegram {
+    background: linear-gradient(135deg, #0088cc 0%, #00aaff 100%);
+    box-shadow:
+      0 0 12px #0088cc,
+      0 0 20px #00aaff;
+  }
+
+  .contact-link-telegram:hover {
+    background: linear-gradient(135deg, #0077b3 0%, #0099ee 100%);
+    box-shadow:
+      0 0 20px #0077b3,
+      0 0 28px #0099ee;
+  }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 0 3px rgba(0,0,0,0.3));
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Yazılım Lisansları ve Satışları</h1>
+    <div class="cards">
+      <div class="card">
+        <img class="card-icon" src="https://cdn-icons-png.flaticon.com/512/732/732221.png" alt="Windows 11 Pro Lisans" />
+        <div class="card-title">Windows 11 Pro Lisans</div>
+        <div class="card-desc">
+          Orijinal Windows 11 Pro lisans anahtarı. 1 kullanıcı için.
+        </div>
+        <div class="card-price">250,00</div>
+      </div>
+
+      <div class="card">
+        <img class="card-icon" src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Office 365 Lisans" />
+        <div class="card-title">Microsoft Office 365 Lisans</div>
+        <div class="card-desc">
+          Word, Excel, PowerPoint dahil tam Office paketi lisansı.
+        </div>
+        <div class="card-price">₺200,00</div>
+      </div>
+
+      <div class="card">
+        <img class="card-icon" src="https://cdn-icons-png.flaticon.com/512/1199/1199121.png" alt="Antivirus Yazılımı" />
+        <div class="card-title">Antivirus Yazılımı</div>
+        <div class="card-desc">
+          1 yıl geçerli gelişmiş antivirüs paketi.
+        </div>
+        <div class="card-price">₺150,00</div>
+      </div>
+
+      <div class="card">
+        <img class="card-icon" src="https://cdn-icons-png.flaticon.com/512/1082/1082603.png" alt="VPN Hizmeti" />
+        <div class="card-title">VPN Hizmeti</div>
+        <div class="card-desc">
+          Güvenli ve hızlı VPN bağlantısı, aylık abonelik.
+        </div>
+        <div class="card-price">₺120,00 / ay</div>
+      </div>
+    </div>
+
+    <div class="contact-links">
+      <a href="https://wa.me/90639306297330" target="_blank" rel="noopener noreferrer" class="contact-link contact-link-whatsapp" aria-label="WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo" class="contact-icon" />
+        WhatsApp ile İletişime Geç
+      </a>
+
+      <a href="https://t.me/orbi_000" target="_blank" rel="noopener noreferrer" class="contact-link contact-link-telegram" aria-label="Telegram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram Logo" class="contact-icon" />
+        Telegram ile İletişime Geç
+      </a>
+    </div>
+  </div>
+</body>
+</html>

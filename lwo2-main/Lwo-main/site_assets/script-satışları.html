@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Script Marketi | LWO Stili</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0e0e0e;
+      color: #f5f5f5;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      color: #8e44ad;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #8e44ad;
+    }
+
+    p.description {
+      text-align: center;
+      color: #b0b0b0;
+      font-size: 16px;
+      margin-bottom: 50px;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 40px; /* yatay ve dikey boşluk */
+      justify-content: center;
+      max-width: 720px; /* genişliği sınırla, ortalanması için */
+      margin: 0 auto;
+    }
+
+    .market-box {
+      background-color: #1a1a1a;
+      border: 1px solid #2c2c2c;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(142, 68, 173, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .market-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(30, 200, 255, 0.3);
+    }
+
+    .market-box h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #00bfff;
+      text-shadow: 0 0 6px #1ec8ff;
+    }
+
+    .market-box p {
+      color: #b0b0b0;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .market-box button {
+      background: #8e44ad;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #8e44ad;
+    }
+
+    .market-box button:hover {
+      background: #1ec8ff;
+      box-shadow: 0 0 15px #1ec8ff;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      .market-grid {
+        grid-template-columns: 1fr; /* mobilde tek sütun */
+        max-width: 100%;
+        gap: 20px;
+      }
+
+      .market-box h3 {
+        font-size: 18px;
+      }
+
+      .market-box p {
+        font-size: 13px;
+      }
+
+      .market-box button {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚡ Script Marketi</h1>
+  <p class="description">Gelişmiş, gizemli ve etkileyici scriptlerimizle tanışın. İletişim için sosyal medyayı kullanabilirsiniz.</p>
+
+  <div class="market-grid">
+    <div class="market-box">
+      <h3>🌍 IP Konum Bulucu</h3>
+      <p>IP adresi üzerinden ülke, şehir, bölge ve koordinat bilgilerini gösteren script.</p>
+      <button>İncele</button>
+    </div>
+
+    <div class="market-box">
+      <h3>🕵️‍♂️ Kimlik Tarayıcı</h3>
+      <p>Telefon numarası, e-mail ve isim üzerinden veri toplama (OSINT) işlemleri için script.</p>
+      <button>İncele</button>
+    </div>
+
+    <div class="market-box">
+      <h3>🧠 Yapay Zeka Spam Botu</h3>
+      <p>Belirli numaralara otomatik mesaj, mail veya bot akını yollayan özel script.</p>
+      <button>İncele</button>
+    </div>
+
+    <div class="market-box">
+      <h3>💻 Lisans Aktivasyon</h3>
+      <p>Windows 11 Pro lisans etkinleştirme scripti. Tek tıkla ürün anahtarı girişi.</p>
+      <button>İncele</button>
+    </div>
+  </div>
+
+</body>
+</html>
