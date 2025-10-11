@@ -1,11 +1,52 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import { useAuth } from '../context/AuthContext';
+import axios from 'axios';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
 
 const HomePage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [stats, setStats] = useState({
+    total_users: 0,
+    total_posts: 0,
+    total_messages: 0,
+    online_users: [],
+    latest_posts: []
+  });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchStats();
+    // Update user activity if logged in
+    if (user) {
+      updateUserActivity();
+    }
+    // Refresh stats every 30 seconds
+    const interval = setInterval(fetchStats, 30000);
+    return () => clearInterval(interval);
+  }, [user]);
+
+  const fetchStats = async () => {
+    try {
+      const response = await axios.get(`${API_URL}/stats/home`);
+      setStats(response.data);
+    } catch (error) {
+      console.error('Failed to fetch stats:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateUserActivity = async () => {
+    try {
+      await axios.post(`${API_URL}/users/update-activity`);
+    } catch (error) {
+      console.error('Failed to update activity:', error);
+    }
+  };
 
   return (
     <div style={{ background: '#0a0f1b', color: 'white', minHeight: '100vh' }}>
