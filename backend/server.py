@@ -138,6 +138,12 @@ async def login(credentials: UserLogin):
             detail="User account is disabled"
         )
     
+    # Update last seen
+    await db.users.update_one(
+        {"id": user["id"]},
+        {"$set": {"last_seen": datetime.utcnow().isoformat()}}
+    )
+    
     # Create token
     access_token = create_access_token(
         data={"sub": user["id"], "email": user["email"], "role": user["role"]}
