@@ -91,22 +91,45 @@ const HomePage = () => {
       </div>
 
       <div style={styles.statsBox}>
-        <p>👥 Toplam Üye: <strong>1243</strong> | 📄 Konular: <strong>678</strong> | 💬 Mesajlar: <strong>8531</strong></p>
+        <p>
+          👥 Toplam Üye: <strong>{loading ? '...' : stats.total_users}</strong> | 
+          📄 Konular: <strong>{loading ? '...' : stats.total_posts}</strong> | 
+          💬 Mesajlar: <strong>{loading ? '...' : stats.total_messages}</strong>
+        </p>
       </div>
 
       <div style={styles.onlineBox}>
-        <h3 style={{ color: '#00ffe7', marginBottom: '10px' }}>🟢 Şu Anda Çevrimiçi</h3>
-        <p>By.Orbi, Waldo, Leron, Ne0nGhost, H4rdT3st</p>
+        <h3 style={{ color: '#00ffe7', marginBottom: '10px' }}>🟢 Şu Anda Çevrimiçi ({stats.online_users.length})</h3>
+        <p>
+          {loading ? 'Yükleniyor...' : 
+           stats.online_users.length > 0 ? stats.online_users.join(', ') : 'Kimse çevrimiçi değil'}
+        </p>
       </div>
 
       <div style={styles.topicsBox}>
         <h3 style={{ color: '#00ffe7', marginBottom: '15px' }}>🔥 Son Konular</h3>
-        <ul style={{ listStyle: 'none', paddingLeft: 0, color: 'white', fontSize: '15px' }}>
-          <li>📌 <strong>[TELEGRAM]</strong> <a href="https://t.me/waldosohbet" style={{ color: '#00ffe7' }}>Telegram paylaşımlarımız + Sohbet</a></li>
-          <li>💬 <strong>[YARDIM]</strong> <a href="#" style={{ color: '#00ffe7' }}>Kayıt olamıyorum - Yardım Lütfen</a></li>
-          <li>🧠 <strong>[TELEGRAM]</strong> <a href="https://t.me/hacktool_v1chat" style={{ color: '#00ffe7' }}>Tool kanalımıza davetlisiniz!!!</a></li>
-          <li>🔐 <strong>[PAYLAŞIM]</strong> <a href="#" style={{ color: '#00ffe7' }}>NordVPN 1 Yıllık Hesaplar (2025)</a></li>
-        </ul>
+        {loading ? (
+          <p style={{ color: 'white' }}>Yükleniyor...</p>
+        ) : stats.latest_posts.length > 0 ? (
+          <ul style={{ listStyle: 'none', paddingLeft: 0, color: 'white', fontSize: '15px' }}>
+            {stats.latest_posts.map((post) => (
+              <li key={post.id} style={{ marginBottom: '10px' }}>
+                {getCategoryIcon(post.category)} <strong>[{getCategoryName(post.category)}]</strong>{' '}
+                <a href={`/genel`} style={{ color: '#00ffe7' }}>{post.title}</a>
+                <span style={{ color: '#888', fontSize: '13px', marginLeft: '10px' }}>
+                  - {post.username}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div>
+            <ul style={{ listStyle: 'none', paddingLeft: 0, color: 'white', fontSize: '15px' }}>
+              <li>📌 <strong>[TELEGRAM]</strong> <a href="https://t.me/waldosohbet" style={{ color: '#00ffe7' }}>Telegram paylaşımlarımız + Sohbet</a></li>
+              <li>🧠 <strong>[TELEGRAM]</strong> <a href="https://t.me/hacktool_v1chat" style={{ color: '#00ffe7' }}>Tool kanalımıza davetlisiniz!!!</a></li>
+            </ul>
+          </div>
+        )}
       </div>
 
       <div style={styles.footer}>
