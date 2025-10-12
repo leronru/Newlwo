@@ -31,8 +31,8 @@ function App() {
             <Route path="/genel" element={<GenelPage />} />
             <Route path="/vip" element={<VIPPage />} />
             <Route path="/admin" element={<AdminPanel />} />
-            <Route path="/cracker" element={<HomePage />} />
-            <Route path="/destek" element={<HomePage />} />
+            <Route path="/cracker" element={<CrackPage />} />
+            <Route path="/destek" element={<DestekPage />} />
             <Route path="/ayarlar" element={<ProfilePage />} />
           </Routes>
         </BrowserRouter>
