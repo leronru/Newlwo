@@ -13,6 +13,8 @@ import PremiumPage from './pages/PremiumPage';
 import GenelPage from './pages/GenelPage';
 import VIPPage from './pages/VIPPage';
 import AdminPanel from './pages/AdminPanel';
+import CrackPage from './pages/CrackPage';
+import DestekPage from './pages/DestekPage';
 
 function App() {
   return (
